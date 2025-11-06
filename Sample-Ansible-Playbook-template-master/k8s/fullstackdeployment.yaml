@@ -1,4 +1,4 @@
-# =========================
+    # =========================
 # MySQL Deployment & PVC
 # =========================
 apiVersion: v1
@@ -69,7 +69,7 @@ spec:
           command: ['sh', '-c', 'until nc -z mysql 3306; do echo waiting for mysql; sleep 2; done;']
       containers:
         - name: backend
-          image: srithar1234/ecommerce-backend1:v1
+          image: harshith0013/onlineticketbackend:v1 
           ports:
             - containerPort: 8080
           env:
@@ -115,7 +115,8 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: srithar1234/ecommerce-frontend1:v1
+          image: harshith0013/onlineticketbackend:v1 .
+          
           ports:
             - containerPort: 8080
           env:
